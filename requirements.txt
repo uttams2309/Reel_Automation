@@ -1,0 +1,7 @@
+instaloader
+openai-whisper
+moviepy
+notion-client
+google-generativeai
+python-dotenv
+requests

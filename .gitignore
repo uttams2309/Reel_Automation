@@ -1,0 +1,9 @@
+.env
+__pycache__/
+downloads/
+*.mp4
+*.mp3
+*.jpg
+*.json.xz
+.DS_Store
+.idea/
