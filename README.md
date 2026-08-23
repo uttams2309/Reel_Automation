@@ -30,12 +30,27 @@ This project automates the process of downloading Instagram Reels, extracting au
     ```
 
 3.  **Configure Environment Variables:**
-    Create a `.env` file in the root directory and add your API keys:
+    Copy the template and fill in your own keys:
+    ```bash
+    cp .env.example .env
+    ```
     ```env
     GEMINI_API_KEY=your_gemini_api_key
     NOTION_TOKEN=your_notion_integration_token
     NOTION_DATABASE_ID=your_notion_database_id
     ```
+
+    Where to get each one:
+
+    | Variable | Where |
+    |---|---|
+    | `GEMINI_API_KEY` | [Google AI Studio → API keys](https://aistudio.google.com/app/apikey) |
+    | `NOTION_TOKEN` | [Notion → My integrations](https://www.notion.so/my-integrations) |
+    | `NOTION_DATABASE_ID` | the 32-character ID in your Notion database URL |
+
+    `.env` is gitignored. Nothing in this repo reads a hardcoded key — `main.py` and
+    `check_models.py` both resolve their config through `os.getenv()` after
+    `load_dotenv()`, and exit with a clear message if a variable is missing.
 
 4.  **Notion Setup:**
     -   Create a database in Notion.
